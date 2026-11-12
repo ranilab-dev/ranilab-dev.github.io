@@ -3,3 +3,4 @@ exclude:
   - CLAUDE.md
   - README.md
   - 일반환경-점검.md
+  - design
