@@ -361,6 +361,8 @@
   .lo-lg { display: inline-flex; align-items: center; gap: 7px; }
   .lo-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--card-line); }
   .lo-dot.team { background: var(--dot-team); } .lo-dot.idea { background: var(--dot-idea); } .lo-dot.prep { background: var(--dot-prep); }
+  /* 좁은 폭(영어 범례가 한 줄에 안 들어가는 700px 이하)에서는 세로로 1개씩 */
+  @media (max-width: 700px) { .lo-legend { flex-direction: column; align-items: flex-start; gap: 8px; } }
   @media (max-width: 760px) { .lo-bento > * { grid-column: 1 / -1 !important; } .lo-tile { min-height: 0; padding: 24px; } }
 
   /* 화면 모드 단추 (자동/라이트/다크). JS가 있을 때만 보여요 */
