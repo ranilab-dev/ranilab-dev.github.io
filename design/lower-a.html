@@ -259,12 +259,14 @@
   .lo-btn svg { width: 16px; height: 16px; }
   @media (hover: hover) { .lo-btn:hover { transform: translateY(-2px); transition-duration: var(--duration-fast); } a:hover > .lo-go { transform: translate(2px, -2px); transition-duration: var(--duration-fast); } }
 
-  /* A: 카드 그리드 */
+  /* A: 카드 그리드 — 프로젝트 카드는 프로필의 연두~민트 한 가지 색, 구분은 상태 칩 색으로만 */
+  :root { --tint-proj: linear-gradient(135deg, #EFF8E6, #E2F5EC); }
+  @media (prefers-color-scheme: dark) { :root { --tint-proj: linear-gradient(135deg, #1C2E22, #17312B); } }
   .lo-grid { display: grid; gap: 16px; margin-top: 14px; }
   .lo-g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lo-g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .lo-card { position: relative; display: flex; flex-direction: column; gap: 8px; min-height: 212px; padding: 24px 24px 22px; border-radius: 28px; background: var(--tint); border: 1px solid var(--card-line); box-shadow: var(--card-shadow); text-decoration: none; color: inherit; transition: transform var(--duration-medium) var(--ease-smooth-out); }
-  .lo-k-team { --tint: var(--tint-team); } .lo-k-idea { --tint: var(--tint-idea); } .lo-k-prep { --tint: var(--tint-prep); }
+  .lo-k-team, .lo-k-idea, .lo-k-prep { --tint: var(--tint-proj); }
   .lo-top { display: flex; align-items: center; justify-content: space-between; min-height: 34px; margin-bottom: 6px; }
   .lo-tags { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px; padding-top: 10px; }
   @media (hover: hover) { a.lo-card:hover { transform: translateY(-4px); transition-duration: var(--duration-fast); } }
@@ -286,6 +288,14 @@
   .lo-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 26px; }
   .lo-list a { font-weight: 600; text-decoration: none; }
   .lo-list a:hover { color: var(--accent-ink); }
+
+  /* 앱 카드 배경: 각 앱의 퍼스널컬러를 아주 연하게 (링캣 코랄 · 피캣 민트/하늘 · 싱캣 라벤더, 앱 사이트의 강조색 계열) */
+  .app-ringkat { --app: #FFA88F; } .app-peekat { --app: #83D6DA; } .app-synkat { --app: #B5A8FF; }
+  .app { --tint: 8%; background-color: color-mix(in srgb, var(--app) var(--tint), var(--bg-alt)); transition: transform var(--duration-medium) var(--ease-smooth-out), background-color var(--duration-medium) var(--ease-smooth-out); }
+  .app p { color: #66666B; }   /* 연한 색 위에서도 글자 대비 4.5 이상 */
+  @media (prefers-color-scheme: dark) { .app { --tint: 4%; } .app p { color: var(--muted); } }
+  @media (hover: hover) { .app:hover { --tint: 13%; } }
+  @media (hover: hover) and (prefers-color-scheme: dark) { .app:hover { --tint: 7%; } }
   @media (max-width: 760px) {
     .lo-g2, .lo-g3 { grid-template-columns: 1fr; } .lo-card { min-height: 0; }
     .lo-cta { padding: 28px 24px; }
@@ -344,21 +354,21 @@
       <p class="muted"><span lang="ko">카드를 누르면 앱 사이트로 가요.</span><span lang="en">Select a card to go to the app's site.</span></p>
       <!-- 앱 카드: <a class="app"> 한 덩어리가 앱 하나. 아이콘은 이 폴더의 256px PNG (<img class="ic">) -->
       <div class="apps">
-        <a class="app" href="../ringkat/">
+        <a class="app app-ringkat" href="../ringkat/">
           <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
           <img class="ic" src="../profile/ringkat.png" alt="" width="64" height="64" loading="lazy" decoding="async">
           <h3><span lang="ko">Ringkat 링캣</span><span lang="en">Ringkat</span></h3>
           <p><span lang="ko">파일을 끌다가 Shift를 누르면 커서 옆에 동그란 메뉴가 떠요. 칸에 놓으면 원본 옆에 변환된 파일이 생겨요.</span><span lang="en">Drag a file and press Shift, and a ring menu appears next to your cursor. Drop it on a slot and the converted file appears next to the original.</span></p>
           <span class="meta"><span class="chip dev"><span lang="ko">개발 중</span><span lang="en">In development</span></span><span class="chip">macOS</span><span class="chip">Windows</span></span>
         </a>
-        <a class="app" href="../peekat/">
+        <a class="app app-peekat" href="../peekat/">
           <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
           <img class="ic" src="../profile/peekat.png" alt="" width="64" height="64" loading="lazy" decoding="async">
           <h3><span lang="ko">Peekat 피캣</span><span lang="en">Peekat</span></h3>
           <p><span lang="ko">Claude Code가 일하는 동안 화면 위에서 하는 일과 쓴 토큰을 보여줘요.</span><span lang="en">While Claude Code works, it shows what it's doing and how many tokens it has used, at the top of your screen.</span></p>
           <span class="meta"><span class="chip prep"><span lang="ko">출시 준비 중</span><span lang="en">Preparing for release</span></span><span class="chip">macOS</span><span class="chip">Windows</span></span>
         </a>
-        <a class="app" href="../synkat/">
+        <a class="app app-synkat" href="../synkat/">
           <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
           <img class="ic" src="../profile/synkat.png" alt="" width="64" height="64" loading="lazy" decoding="async">
           <h3><span lang="ko">Synkat 싱캣</span><span lang="en">Synkat</span></h3>
@@ -371,6 +381,7 @@
 
   <section class="block alt lo-work" id="work">
     <div class="apps-wrap">
+      <!-- 작업 카드: .lo-card 한 덩어리가 작업 하나예요. 글은 <span lang="ko">와 <span lang="en"> 짝으로 둘 다 써요. 링크가 있으면 <a href>, 없으면 <div>. 상태 칩 클래스: team(팀 프로젝트) / idea(구상 중) / prep(준비 중) -->
       <h2 class="reveal" style="--i:0"><span lang="ko">작업</span><span lang="en">Work</span></h2>
       <h3 class="sub reveal" style="--i:1"><span lang="ko">참여한 프로젝트</span><span lang="en">Projects I've taken part in</span></h3>
       <div class="lo-grid lo-g2">
