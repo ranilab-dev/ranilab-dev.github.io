@@ -290,7 +290,7 @@
   .lo-list a:hover { color: var(--accent-ink); }
 
   /* 앱 카드 배경: 각 앱의 퍼스널컬러를 아주 연하게 (링캣 코랄 · 피캣 민트/하늘 · 싱캣 라벤더, 앱 사이트의 강조색 계열) */
-  .app-ringkat { --app: #FFA88F; } .app-peekat { --app: #83D6DA; } .app-synkat { --app: #B5A8FF; }
+  .app-ringkat { --app: #FFA88F; } .app-peekat { --app: #7CCFE0; } .app-synkat { --app: #B5A8FF; }
   .app { --tint: 8%; background-color: color-mix(in srgb, var(--app) var(--tint), var(--bg-alt)); transition: transform var(--duration-medium) var(--ease-smooth-out), background-color var(--duration-medium) var(--ease-smooth-out); }
   .app p { color: #66666B; }   /* 연한 색 위에서도 글자 대비 4.5 이상 */
   @media (prefers-color-scheme: dark) { .app { --tint: 4%; } .app p { color: var(--muted); } }

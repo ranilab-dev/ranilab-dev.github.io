@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="ko" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rani (믹스: 작업=C, 연락·맨 아래=A)</title>
+<meta name="description" content="없으면 만들고, 불편하면 고치는 라니의 작업 공간" data-en="Rani's workspace. If it's missing, I build it; if it's annoying, I fix it.">
+<meta name="theme-color" content="#FBFBFD" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<!-- 링크를 메신저·SNS에 붙였을 때 나오는 미리보기 -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="Rani">
+<meta property="og:description" content="없으면 만들고, 불편하면 고치는 라니의 작업 공간">
+<meta property="og:url" content="https://ranilab-dev.github.io/profile/">
+<meta property="og:image" content="https://ranilab-dev.github.io/profile/rani.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22lg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23A6ECD2%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23C8EC88%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%228%22%20y%3D%228%22%20width%3D%22184%22%20height%3D%22184%22%20rx%3D%2260%22%20fill%3D%22url(%23lg)%22%2F%3E%3Cpath%20d%3D%22M76%20148%20V56%20H108%20A27%2027%200%200%201%20108%20110%20H76%20M104%20110%20L130%20148%22%20fill%3D%22none%22%20stroke%3D%22%231D5A40%22%20stroke-width%3D%2224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+<script>
+  /* 언어 정하기: 주소의 ?lang= → 저장된 선택 → 브라우저 언어 (한국어가 아니면 영어). JS가 꺼져 있으면 한국어 그대로예요 */
+  (function () {
+    var d = document.documentElement, q = new URLSearchParams(location.search).get("lang"), s = null;
+    d.classList.add("js");
+    try { s = localStorage.getItem("profile-lang"); } catch (e) {}
+    var l = (q === "ko" || q === "en") ? q : (s === "ko" || s === "en") ? s
+      : ((navigator.language || "").toLowerCase().indexOf("ko") === 0 ? "ko" : "en");
+    d.lang = l; d.dataset.lang = l;
+  })();
+</script>
+<!-- 글꼴 CSS는 화면 그리기를 막지 않게 따로 불러와요. JS가 꺼져 있으면 noscript 쪽이 대신 불러와요 -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.onload=null;this.media='all'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
+<style>
+  :root {
+    color-scheme: light dark;
+    /* 바탕·글자·선은 회색 그대로. 초록은 포인트에만 */
+    --bg: #FBFBFD;  --bg-alt: #F5F5F7;
+    --ink: #1D1D1F; --muted: #6E6E73; --line: #D2D2D7;
+    /* 이름 그라데이션 색 (연두 → 민트). 라이트는 큰 글씨 기준 대비 3:1이 넘게 조금 진하게 */
+    --g1: #4E9F1F; --g2: #24A05A; --g3: #0E9A82;
+    /* 포인트 색: 버튼 바탕은 파스텔 민트, 글자로 쓸 땐 진한 초록 */
+    --accent: #9EE5C5; --accent-hover: #86DBB5; --on-accent: #0D3B2A;
+    --accent-ink: #1C7A4F;
+    /* 관심사 알약 색 (배경 / 글자): 연두, 민트, 청록, 버터 */
+    --t1: #EAF6D6; --c1: #3D6B0F;
+    --t2: #D9F4E8; --c2: #0E6A50;
+    --t3: #D9EFF4; --c3: #11637A;
+    --t4: #FFF1C7; --c4: #765300;
+    /* 움직임 값: transitions.dev 모션 토큰 (앱 사이트와 같은 값) */
+    --duration-fast: 250ms; --duration-medium: 350ms;
+    /* 첫 화면 등장은 앱 사이트(500ms·40ms)보다 천천히: 주인이 고른 속도, 딱 1초 (간격 80ms) */
+    --duration-stagger: 80ms; --duration-very-slow: 1000ms;
+    --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --distance-medium: 12px; --blur-medium: 3px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #000000;  --bg-alt: #1C1C1E;
+      --ink: #F5F5F7; --muted: #A1A1A6; --line: #38383A;
+      --g1: #CBEF8A; --g2: #A9EDB0; --g3: #8EEACB;
+      --accent: #9EEFC9; --accent-hover: #B6F4D7; --on-accent: #05291D;
+      --accent-ink: #9EEFC6;
+      --t1: #1E2B13; --c1: #CDEF96;
+      --t2: #11281F; --c2: #A3EDCF;
+      --t3: #10262C; --c3: #A6E3EE;
+      --t4: #2D2510; --c4: #FFE08A;
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui,
+                 "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    background: var(--bg); color: var(--ink);
+    font-size: 1.0625rem; line-height: 1.65;
+    -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-wrap: break-word;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--accent-ink); outline-offset: 3px; border-radius: 8px; }
+
+  /* 상단 메뉴 */
+  .nav {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--bg);
+    background: color-mix(in srgb, var(--bg) 72%, transparent);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+  }
+  .nav-inner {
+    max-width: 980px; margin: 0 auto; padding: 12px 22px;
+    display: flex; flex-wrap: wrap; gap: 6px 22px; justify-content: space-between; align-items: center; font-size: 0.875rem;
+  }
+  .brand { font-weight: 700; text-decoration: none; letter-spacing: -0.01em; display: inline-flex; align-items: center; gap: 8px; }
+  .brand-mark { width: 22px; height: 22px; }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+  .nav-links a { color: var(--muted); text-decoration: none; }
+  .nav-links a:hover { color: var(--accent-ink); }
+  /* 누르는 칸 키우기: 글자 자리는 그대로, 보이지 않는 칸만 위아래 11px·양옆 9px 넓혀요 (손가락 기준 약 44px) */
+  .nav-links a { position: relative; }
+  .nav-links a::after { content: ""; position: absolute; inset: -11px -9px; }
+
+  /* 한·영 전환: 글은 <span lang="ko">·<span lang="en"> 짝으로 두고 html[data-lang]으로 한쪽만 보여요 */
+  html[data-lang="en"] body [lang="ko"], html:not([data-lang="en"]) body [lang="en"] { display: none; }
+  .nav-right { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px 18px; }
+  .lang { display: none; padding: 2px; gap: 2px; border-radius: 980px; background: var(--bg-alt); font-size: 0.8125rem; }
+  .js .lang { display: inline-flex; }
+  .lang button { position: relative; font: inherit; font-weight: 600; line-height: 1.4; color: var(--muted); background: transparent; border: 0; border-radius: 980px; padding: 1px 11px; cursor: pointer; transition: background-color .2s ease, color .2s ease; }
+  .lang button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+  .lang button::after { content: ""; position: absolute; inset: -12px 0; }
+  .lang .short { display: none; }
+  @media (max-width: 520px) { .lang .long { display: none; } .lang .short { display: inline; } .nav-inner { padding-left: 16px; padding-right: 16px; } .nav-links, .nav-right { gap: 6px 12px; } .lang button { padding: 1px 9px; } }
+
+  /* 첫 화면 */
+  .hero {
+    min-height: calc(100svh - 49px);
+    display: grid; place-content: center; text-align: center;
+    padding: 64px 22px 96px;
+  }
+  /* 캐릭터: 배경이 투명한 그림 한 장. 동그라미로 자르지 않고 그림자도 없어요 */
+  .avatar {
+    justify-self: center; width: clamp(150px, 16vw, 188px); margin-bottom: 16px;
+    animation: rise var(--duration-very-slow) var(--ease-smooth-out) both;
+  }
+  .avatar img { width: 100%; height: auto; display: block; }
+  .name {
+    font-size: clamp(96px, 26vw, 260px); font-weight: 800;
+    line-height: 0.9; letter-spacing: -0.06em; padding: 0 0.08em 0.08em;
+    background: linear-gradient(100deg, var(--g1) 10%, var(--g2) 50%, var(--g3) 90%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: rise var(--duration-very-slow) var(--ease-smooth-out) var(--duration-stagger) both;
+  }
+  .tagline {
+    margin-top: 20px; font-size: clamp(1.1875rem, 2.4vw, 1.5rem); font-weight: 600; letter-spacing: -0.01em; text-wrap: balance;
+    animation: rise var(--duration-very-slow) var(--ease-smooth-out) calc(var(--duration-stagger) * 2) both;
+  }
+  .handle { margin-top: 4px; color: var(--muted); font-size: 0.9375rem; animation: rise var(--duration-very-slow) var(--ease-smooth-out) calc(var(--duration-stagger) * 3) both; }
+  .cta {
+    justify-self: center; margin-top: 32px; padding: 12px 24px; border-radius: 980px;
+    background: var(--accent); color: var(--on-accent); text-decoration: none; font-weight: 600; font-size: 0.9375rem;
+    transition: background-color .2s ease;
+    animation: rise var(--duration-very-slow) var(--ease-smooth-out) calc(var(--duration-stagger) * 4) both;
+  }
+  .cta:hover { background: var(--accent-hover); }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(var(--distance-medium)); filter: blur(var(--blur-medium)); }
+    to   { opacity: 1; transform: none; filter: blur(0); }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+  /* 아래 구역들 */
+  .block { padding: 96px 22px; }
+  .block.alt { background: var(--bg-alt); }
+  .wrap { max-width: 680px; margin: 0 auto; }
+  h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.2; margin-bottom: 18px; }
+  .lead { font-size: 1.1875rem; }
+  .muted { color: var(--muted); }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; padding: 0; list-style: none; }
+  .tags li { padding: 8px 16px; border-radius: 980px; font-size: 0.9375rem; font-weight: 600; }
+  .tags li:nth-child(4n+1) { background: var(--t1); color: var(--c1); }
+  .tags li:nth-child(4n+2) { background: var(--t2); color: var(--c2); }
+  .tags li:nth-child(4n+3) { background: var(--t3); color: var(--c3); }
+  .tags li:nth-child(4n+4) { background: var(--t4); color: var(--c4); }
+
+  .empty { padding: 44px 28px; border-radius: 28px; border: 1.5px dashed var(--line); text-align: center; }
+  .empty strong { display: block; font-size: 1.25rem; margin-bottom: 4px; }
+
+  /* 작업이 생기면 쓰는 목록 */
+  .works { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+  .works li { border-bottom: 1px solid var(--line); }
+  .works a { display: block; padding: 22px 4px; text-decoration: none; }
+  .works h4 { font-size: 1.3125rem; font-weight: 700; letter-spacing: -0.015em; }
+  .works a:hover h4 { color: var(--accent-ink); }
+  .works p { color: var(--muted); margin-top: 2px; }
+
+  .sub { font-size: 0.9375rem; font-weight: 700; color: var(--muted); letter-spacing: 0; margin: 36px 0 10px; }
+  .sub:first-of-type { margin-top: 8px; }
+  .works .static { display: block; padding: 22px 4px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .chip { font-size: 0.8125rem; font-weight: 600; padding: 3px 10px; border-radius: 980px; background: var(--bg-alt); color: var(--muted); }
+  .chip.idea { background: var(--t1); color: var(--c1); }
+  .chip.prep { background: var(--t3); color: var(--c3); }
+  .chip.team { background: var(--t2); color: var(--c2); }
+  .chip.dev { background: var(--t4); color: var(--c4); }
+
+  /* 만들고 있는 앱: 카드 세 장 나란히. 카드를 누르면 그 앱 사이트로 가요 */
+  .apps-wrap { max-width: 980px; margin: 0 auto; }
+  .apps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 28px; }
+  .app {
+    position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+    padding: 26px 24px 28px; border-radius: 28px; background: var(--bg-alt); text-decoration: none;
+    transition: transform var(--duration-medium) var(--ease-smooth-out);
+  }
+  .app .ic { width: 64px; height: 64px; margin-bottom: 12px; }
+  .app h3 { font-size: 1.3125rem; font-weight: 700; letter-spacing: -0.015em; }
+  .app p { color: var(--muted); font-size: 0.9375rem; }
+  .app .meta { margin-top: auto; padding-top: 6px; }   /* 상태 칩은 카드 맨 아래에 줄 맞춰요 */
+  .app :where(.chip) { background: var(--bg); }        /* 회색 카드 위의 기본 칩은 바탕색으로 */
+  .app .go {
+    position: absolute; top: 22px; right: 22px; width: 36px; height: 36px; border-radius: 50%;
+    display: grid; place-items: center; background: var(--bg);
+    transition: transform var(--duration-medium) var(--ease-smooth-out);
+  }
+  .app .go svg { width: 16px; height: 16px; }
+  @media (hover: hover) {
+    .app:hover { transform: translateY(-4px); transition-duration: var(--duration-fast); }
+    .app:hover .go { transform: translate(2px, -2px); transition-duration: var(--duration-fast); }
+  }
+  @media (max-width: 760px) { .apps { grid-template-columns: 1fr; } }
+
+  .contact-link { font-size: 1.3125rem; font-weight: 600; text-underline-offset: 6px; text-decoration-thickness: 1.5px; }
+  .contact-link:hover { color: var(--accent-ink); }
+
+  footer { padding: 28px 22px 44px; text-align: center; font-size: 0.8125rem; color: var(--muted); }
+
+  /* ── 아래쪽 구역 새 디자인(시안) 공통 ── */
+  :root {
+    --card: #FFFFFF; --card-line: rgba(0,0,0,.06); --chip-bg: rgba(255,255,255,.72);
+    --card-shadow: 0 1px 2px rgba(0,0,0,.04), 0 18px 40px -26px rgba(20,60,45,.30);
+    --tint-team: linear-gradient(135deg, #E2F8EC, #D2F0E8);
+    --tint-idea: linear-gradient(135deg, #F0F9D9, #F9F1CA);
+    --tint-prep: linear-gradient(135deg, #DAF2F5, #DDEAFB);
+    --tint-lav: linear-gradient(135deg, #EAE6FF, #DFE9FF);
+    --tint-coral: linear-gradient(135deg, #FFE7DE, #FFF1D9);
+    --cta-bg: linear-gradient(135deg, #CDEFA0, #9EE5C5); --cta-ink: #0D3B2A;
+    --lo-desc: #55555A;
+    --wash1: rgba(203,239,138,.55); --wash2: rgba(142,234,203,.5);
+  }
+  @media (prefers-color-scheme: dark) { :root {
+    --card: #2C2C2E; --card-line: rgba(255,255,255,.09); --chip-bg: rgba(0,0,0,.34);
+    --card-shadow: 0 1px 0 rgba(255,255,255,.05) inset, 0 18px 40px -26px rgba(0,0,0,.9);
+    --tint-team: linear-gradient(135deg, #17372B, #133831);
+    --tint-idea: linear-gradient(135deg, #2B3519, #35311B);
+    --tint-prep: linear-gradient(135deg, #123237, #152A3F);
+    --tint-lav: linear-gradient(135deg, #2A2652, #1F2B56);
+    --tint-coral: linear-gradient(135deg, #43271F, #42331D);
+    --cta-bg: linear-gradient(135deg, #2D4B1F, #124A39); --cta-ink: #E8FAD2;
+    --lo-desc: #B4B4BA;
+    --wash1: rgba(203,239,138,.14); --wash2: rgba(142,234,203,.14);
+  } }
+  .lo-work, .lo-contact { scroll-margin-top: 48px; }
+  /* 등장: 맨 위 첫 화면과 같은 값(0.875초·12px·70ms 간격). JS가 꺼져 있으면 숨기지 않아요 */
+  .js .reveal { opacity: 0; }
+  .js .reveal.in { opacity: 1; animation: rise var(--duration-very-slow) var(--ease-smooth-out) calc(var(--i, 0) * var(--duration-stagger)) backwards; }
+  @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1 !important; } }
+  .lo-card .chip, .lo-tile .chip { background: var(--chip-bg); }
+  .lo-go { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); color: var(--ink); transition: transform var(--duration-medium) var(--ease-smooth-out); }
+  .lo-go svg { width: 16px; height: 16px; }
+  .lo-title { margin: 0; font-size: 1.3125rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.25; }
+  .lo-desc { margin: 0; color: var(--lo-desc); font-size: 0.9375rem; line-height: 1.6; }
+  .lo-icons { display: flex; gap: 10px; }
+  .lo-icons img { width: 44px; height: 44px; border-radius: 12px; display: block; }
+  .lo-btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 24px; border-radius: 980px; background: var(--bg); color: var(--ink); font-weight: 600; text-decoration: none; transition: transform var(--duration-medium) var(--ease-smooth-out); }
+  .lo-btn svg { width: 16px; height: 16px; }
+  @media (hover: hover) { .lo-btn:hover { transform: translateY(-2px); transition-duration: var(--duration-fast); } a:hover > .lo-go { transform: translate(2px, -2px); transition-duration: var(--duration-fast); } }
+
+  /* A: 카드 그리드 — 프로젝트 카드는 프로필의 연두~민트 한 가지 색, 구분은 상태 칩 색으로만 */
+  :root { --tint-proj: linear-gradient(135deg, #EFF8E6, #E2F5EC); }
+  @media (prefers-color-scheme: dark) { :root { --tint-proj: linear-gradient(135deg, #1C2E22, #17312B); } }
+  .lo-grid { display: grid; gap: 16px; margin-top: 14px; }
+  .lo-g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lo-g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lo-card { position: relative; display: flex; flex-direction: column; gap: 8px; min-height: 212px; padding: 24px 24px 22px; border-radius: 28px; background: var(--tint); border: 1px solid var(--card-line); box-shadow: var(--card-shadow); text-decoration: none; color: inherit; transition: transform var(--duration-medium) var(--ease-smooth-out); }
+  .lo-k-team, .lo-k-idea, .lo-k-prep { --tint: var(--tint-proj); }
+  .lo-top { display: flex; align-items: center; justify-content: space-between; min-height: 34px; margin-bottom: 6px; }
+  .lo-tags { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px; padding-top: 10px; }
+  @media (hover: hover) { a.lo-card:hover { transform: translateY(-4px); transition-duration: var(--duration-fast); } }
+  .lo-contact { padding-top: 16px; padding-bottom: 40px; }
+  .lo-cta { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 40px 44px; border-radius: 32px; background: var(--cta-bg); color: var(--cta-ink); }
+  .lo-cta h2 { margin: 0 0 6px; }
+  .lo-cta p { margin: 0; font-size: 1.0625rem; }
+  .lo-board { max-width: 1024px; margin: 0 auto; padding: 0 22px 48px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px; text-align: left; font-size: 1rem; color: var(--ink); }
+  .lo-t { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; min-height: 150px; padding: 24px; border-radius: 28px; background: var(--card); border: 1px solid var(--card-line); box-shadow: var(--card-shadow); text-decoration: none; color: inherit; }
+  .lo-t-name { grid-column: span 7; min-height: 300px; align-items: center; justify-content: center; background: radial-gradient(90% 120% at 15% 0%, var(--wash1), transparent 70%), radial-gradient(80% 120% at 100% 100%, var(--wash2), transparent 70%), var(--card); }
+  .lo-word { margin: 0 0 64px; font-size: clamp(4.5rem, 13vw, 9rem); font-weight: 800; line-height: 1; letter-spacing: -0.06em; padding: 0 .08em .08em; background: linear-gradient(100deg, var(--g1) 10%, var(--g2) 50%, var(--g3) 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lo-peek { position: absolute; left: 50%; bottom: 0; width: 132px; height: auto; transform: translate(-50%, 50%); transition: transform var(--duration-medium) cubic-bezier(0.34, 1.36, 0.64, 1); pointer-events: none; }
+  @media (hover: hover) { .lo-t-name:hover .lo-peek { transform: translate(-50%, 10%); } }
+  .lo-t-get { grid-column: span 5; background: var(--cta-bg); color: var(--cta-ink); border: 0; }
+  .lo-t-apps { grid-column: span 5; } .lo-t-nav { grid-column: span 8; min-height: 0; justify-content: center; } .lo-t-legal { grid-column: span 4; min-height: 0; justify-content: center; margin: 0; color: var(--muted); font-size: 0.8125rem; line-height: 1.6; }
+  .lo-lead { font-size: 1.375rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; }
+  .lo-arrow { align-self: flex-end; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); color: var(--ink); }
+  .lo-arrow svg { width: 16px; height: 16px; }
+  .lo-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 26px; }
+  .lo-list a { font-weight: 600; text-decoration: none; }
+  .lo-list a:hover { color: var(--accent-ink); }
+
+  /* 앱 카드 배경: 각 앱의 퍼스널컬러를 아주 연하게 (링캣 코랄 · 피캣 민트/하늘 · 싱캣 라벤더, 앱 사이트의 강조색 계열) */
+  .app-ringkat { --app: #FFA88F; } .app-peekat { --app: #7CCFE0; } .app-synkat { --app: #B5A8FF; }
+  .app { --tint: 8%; background-color: color-mix(in srgb, var(--app) var(--tint), var(--bg-alt)); transition: transform var(--duration-medium) var(--ease-smooth-out), background-color var(--duration-medium) var(--ease-smooth-out); }
+  .app p { color: #66666B; }   /* 연한 색 위에서도 글자 대비 4.5 이상 */
+  @media (prefers-color-scheme: dark) { .app { --tint: 4%; } .app p { color: var(--muted); } }
+  @media (hover: hover) { .app:hover { --tint: 13%; } }
+  @media (hover: hover) and (prefers-color-scheme: dark) { .app:hover { --tint: 7%; } }
+  @media (max-width: 760px) {
+    .lo-g2, .lo-g3 { grid-template-columns: 1fr; } .lo-card { min-height: 0; }
+    .lo-cta { padding: 28px 24px; }
+    .lo-board { grid-template-columns: 1fr; } .lo-board > * { grid-column: 1 / -1 !important; } .lo-t-name { order: -1; min-height: 250px; }
+  }
+
+  /* C: 타일 모자이크 */
+  .lo-bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+  .lo-tile { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 10px; min-height: 236px; padding: 28px; border-radius: 32px; background: var(--tint, var(--card)); border: 1px solid var(--card-line); box-shadow: var(--card-shadow); text-decoration: none; color: inherit; transition: transform var(--duration-medium) var(--ease-smooth-out); }
+  .lo-tile::before { content: ""; position: absolute; right: -70px; top: -70px; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, var(--blob, rgba(255,255,255,.6)), transparent 70%); pointer-events: none; }
+  .lo-tile > * { position: relative; }
+  .lo-tile > .chip { align-self: flex-start; }
+  .lo-k-team { --tint: var(--tint-team); --blob: rgba(125,224,194,.6); } .lo-k-lav { --tint: var(--tint-lav); --blob: rgba(181,168,255,.55); }
+  .lo-k-idea { --tint: var(--tint-idea); --blob: rgba(255,216,138,.6); } .lo-k-coral { --tint: var(--tint-coral); --blob: rgba(255,168,143,.55); }
+  .lo-k-prep { --tint: var(--tint-prep); --blob: rgba(140,199,255,.55); }
+  .lo-s7 { grid-column: span 7; min-height: 320px; } .lo-s5 { grid-column: span 5; } .lo-s4 { grid-column: span 4; } .lo-s8 { grid-column: span 8; }
+  .lo-s7 .lo-title { font-size: clamp(1.75rem, 4vw, 2.5rem); letter-spacing: -0.03em; }
+  .lo-tile .lo-desc { max-width: 34em; }
+  .lo-foot-space { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-top: 12px; }
+  .lo-tile .lo-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  @media (hover: hover) { a.lo-tile:hover { transform: translateY(-4px); transition-duration: var(--duration-fast); } }
+
+  /* 믹스: 작업 구역은 C(타일 모자이크). 타일 색은 앱 카드 색(코랄·하늘·라벤더)과 헷갈리지 않게 프로필의 연두~민트 계열 안에서 상태 칩 의미(팀 프로젝트·구상 중·준비 중)로만 구분 */
+  :root { --mix-team: linear-gradient(135deg, #E4F7E8, #D4F1E2); --mix-idea: linear-gradient(135deg, #EEF8D8, #F6F2C6); --mix-prep: linear-gradient(135deg, #DAF5EC, #CBEEE3); }
+  @media (prefers-color-scheme: dark) { :root { --mix-team: linear-gradient(135deg, #17372B, #133831); --mix-idea: linear-gradient(135deg, #2B3519, #35311B); --mix-prep: linear-gradient(135deg, #143A2D, #103329); } }
+  .lo-k-team { --tint: var(--mix-team); --blob: rgba(125, 224, 160, .5); }
+  .lo-k-idea { --tint: var(--mix-idea); --blob: rgba(215, 230, 110, .5); }
+  .lo-k-prep { --tint: var(--mix-prep); --blob: rgba(110, 214, 180, .5); }
+  @media (max-width: 760px) { .lo-bento > * { grid-column: 1 / -1 !important; } .lo-tile { min-height: 0; padding: 24px; } }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top"><svg class="brand-mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><linearGradient id="lgnav" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A6ECD2"/><stop offset="1" stop-color="#C8EC88"/></linearGradient></defs><rect x="8" y="8" width="184" height="184" rx="60" fill="url(#lgnav)"/><path d="M76 148 V56 H108 A27 27 0 0 1 108 110 H76 M104 110 L130 148" fill="none" stroke="#1D5A40" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg>Rani</a>
+    <div class="nav-right">
+      <nav class="nav-links" aria-label="페이지 메뉴 / Page menu">
+        <a href="#about"><span lang="ko">소개</span><span lang="en">About</span></a>
+        <a href="#apps"><span lang="ko">앱</span><span lang="en">Apps</span></a>
+        <a href="#work"><span lang="ko">작업</span><span lang="en">Work</span></a>
+        <a href="#contact"><span lang="ko">연락</span><span lang="en">Contact</span></a>
+      </nav>
+      <div class="lang" role="group" aria-label="언어 / Language"><button type="button" data-set-lang="ko" aria-pressed="true"><span class="long">한국어</span><span class="short">한</span></button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <!-- 고라니 캐릭터 -->
+    <div class="avatar">
+      <img src="../profile/rani.png" alt="" width="480" height="467">
+    </div>
+    <h1 class="name">Rani</h1>
+    <!-- 한 줄 소개: 원하는 문장으로 바꾸면 돼 -->
+    <p class="tagline"><span lang="ko">없으면 만들고, 불편하면 고쳐요.</span><span lang="en">If it's missing, I build it. If it's annoying, I fix it.</span></p>
+    <p class="handle">@ranilab-dev</p>
+    <a class="cta" href="https://github.com/ranilab-dev"><span lang="ko">GitHub 보기</span><span lang="en">View on GitHub</span></a>
+  </section>
+
+  <section class="block alt" id="about">
+    <div class="wrap">
+      <h2><span lang="ko">소개</span><span lang="en">About</span></h2>
+      <!-- 자기소개: 네 말투로 바꾸면 돼 -->
+      <p class="lead"><span lang="ko">영상 편집이랑 하드웨어 만지는 걸 좋아하고, 요즘은 필요한 도구를 코드로 직접 만들어 보고 있어요. 배우면서 만든 것들을 여기에 하나씩 모아 둘 거예요.</span><span lang="en">I like editing video and tinkering with hardware, and lately I've been building the tools I need myself in code. I'll gather what I make while learning here, one by one.</span></p>
+      <!-- 관심사: 항목을 추가하거나 지우면 색은 자동으로 돌아가며 칠해져 -->
+      <ul class="tags" aria-label="관심 분야 / Interests">
+        <li><span lang="ko">영상 편집</span><span lang="en">Video editing</span></li>
+        <li><span lang="ko">웹</span><span lang="en">Web</span></li>
+        <li><span lang="ko">자동화</span><span lang="en">Automation</span></li>
+        <li><span lang="ko">하드웨어</span><span lang="en">Hardware</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="apps">
+    <div class="apps-wrap">
+      <h2><span lang="ko">만들고 있는 앱</span><span lang="en">Apps I'm building</span></h2>
+      <p class="muted"><span lang="ko">카드를 누르면 앱 사이트로 가요.</span><span lang="en">Select a card to go to the app's site.</span></p>
+      <!-- 앱 카드: <a class="app"> 한 덩어리가 앱 하나. 아이콘은 이 폴더의 256px PNG (<img class="ic">) -->
+      <div class="apps">
+        <a class="app app-ringkat" href="../ringkat/">
+          <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+          <img class="ic" src="../profile/ringkat.png" alt="" width="64" height="64" loading="lazy" decoding="async">
+          <h3><span lang="ko">Ringkat 링캣</span><span lang="en">Ringkat</span></h3>
+          <p><span lang="ko">파일을 끌다가 Shift를 누르면 커서 옆에 동그란 메뉴가 떠요. 칸에 놓으면 원본 옆에 변환된 파일이 생겨요.</span><span lang="en">Drag a file and press Shift, and a ring menu appears next to your cursor. Drop it on a slot and the converted file appears next to the original.</span></p>
+          <span class="meta"><span class="chip dev"><span lang="ko">개발 중</span><span lang="en">In development</span></span><span class="chip">macOS</span><span class="chip">Windows</span></span>
+        </a>
+        <a class="app app-peekat" href="../peekat/">
+          <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+          <img class="ic" src="../profile/peekat.png" alt="" width="64" height="64" loading="lazy" decoding="async">
+          <h3><span lang="ko">Peekat 피캣</span><span lang="en">Peekat</span></h3>
+          <p><span lang="ko">Claude Code가 일하는 동안 화면 위에서 하는 일과 쓴 토큰을 보여줘요.</span><span lang="en">While Claude Code works, it shows what it's doing and how many tokens it has used, at the top of your screen.</span></p>
+          <span class="meta"><span class="chip prep"><span lang="ko">출시 준비 중</span><span lang="en">Preparing for release</span></span><span class="chip">macOS</span><span class="chip">Windows</span></span>
+        </a>
+        <a class="app app-synkat" href="../synkat/">
+          <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+          <img class="ic" src="../profile/synkat.png" alt="" width="64" height="64" loading="lazy" decoding="async">
+          <h3><span lang="ko">Synkat 싱캣</span><span lang="en">Synkat</span></h3>
+          <p><span lang="ko">같은 Wi-Fi의 맥과 윈도우 사이에서 클립보드를 1초 안에 주고받아요.</span><span lang="en">Pass your clipboard between a Mac and a Windows PC on the same Wi-Fi, within a second.</span></p>
+          <span class="meta"><span class="chip dev"><span lang="ko">개발 중</span><span lang="en">In development</span></span><span class="chip">macOS</span><span class="chip">Windows</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt lo-work" id="work">
+    <div class="apps-wrap">
+      <h2 class="reveal" style="--i:0"><span lang="ko">작업</span><span lang="en">Work</span></h2>
+      <h3 class="sub reveal" style="--i:1"><span lang="ko">참여한 프로젝트</span><span lang="en">Projects I've taken part in</span></h3>
+      <div class="lo-bento">
+        <a class="lo-tile lo-s7 lo-k-team reveal" style="--i:2" href="https://github.com/tionsoftlab/PhishingGuard"><span class="chip team"><span lang="ko">팀 프로젝트</span><span lang="en">Team project</span></span><h4 class="lo-title"><span lang="ko">피싱가드 PhishingGuard</span><span lang="en">PhishingGuard</span></h4><p class="lo-desc"><span lang="ko">URL·문자·이메일·QR코드·보이스피싱을 AI로 검사하고, 결과를 커뮤니티에서 나누는 보안 서비스예요.</span><span lang="en">A security service that uses AI to check URLs, text messages, emails, QR codes and voice phishing, and shares the results with a community.</span></p><span class="lo-foot-space"><span class="lo-tags"><span class="chip"><span lang="ko">AI 보안</span><span lang="en">AI security</span></span><span class="chip"><span lang="ko">웹 서비스</span><span lang="en">Web service</span></span></span><span class="lo-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span></a>
+        <div class="lo-tile lo-s5 lo-k-team reveal" style="--i:3"><span class="chip team"><span lang="ko">팀 프로젝트</span><span lang="en">Team project</span></span><h4 class="lo-title">tation</h4><p class="lo-desc"><span lang="ko">비공개 저장소라 자세한 내용은 생략할게요.</span><span lang="en">It's a private repository, so I'll skip the details.</span></p><span class="lo-foot-space"><span></span></span></div>
+      </div>
+      <h3 class="sub reveal" style="--i:2"><span lang="ko">만들고 있는 것</span><span lang="en">Things I'm building</span></h3>
+      <div class="lo-bento">
+        <div class="lo-tile lo-s4 lo-k-idea reveal" style="--i:3"><span class="chip idea"><span lang="ko">구상 중</span><span lang="en">Idea stage</span></span><h4 class="lo-title"><span lang="ko">영상 저장 크롬 확장</span><span lang="en">Video-saving Chrome extension</span></h4><p class="lo-desc"><span lang="ko">보고 있는 영상을 바로 저장하는 크롬 확장 프로그램이에요.</span><span lang="en">A Chrome extension that saves the video you're watching right away.</span></p><span class="lo-foot-space"><span class="lo-tags"><span class="chip">Chrome</span></span></span></div>
+        <div class="lo-tile lo-s4 lo-k-idea reveal" style="--i:4"><span class="chip idea"><span lang="ko">구상 중</span><span lang="en">Idea stage</span></span><h4 class="lo-title"><span lang="ko">픽셀 에이전트 사무실</span><span lang="en">Pixel Agent Office</span></h4><p class="lo-desc"><span lang="ko">Claude Code가 일하는 모습을 픽셀 캐릭터들이 돌아다니는 사무실로 보여 주는 앱이에요.</span><span lang="en">An app that shows Claude Code at work as an office where pixel characters walk around.</span></p><span class="lo-foot-space"><span class="lo-tags"><span class="chip">Claude Code</span></span></span></div>
+        <div class="lo-tile lo-s4 lo-k-prep reveal" style="--i:5"><span class="chip prep"><span lang="ko">준비 중</span><span lang="en">In preparation</span></span><h4 class="lo-title"><span lang="ko">마인크래프트 모드 서버</span><span lang="en">Minecraft Mod Server</span></h4><p class="lo-desc"><span lang="ko">친구들이랑 하는 모드 서버를 24시간 돌리는 프로젝트예요.</span><span lang="en">A project to run the modded server I play on with friends, 24 hours a day.</span></p><span class="lo-foot-space"><span class="lo-tags"><span class="chip"><span lang="ko">서버</span><span lang="en">Server</span></span></span></span></div>
+      </div>
+    </div>
+  </section>
+  <section class="block lo-contact" id="contact">
+    <div class="apps-wrap">
+      <div class="lo-cta reveal" style="--i:0"><div><h2><span lang="ko">연락</span><span lang="en">Contact</span></h2><p><span lang="ko">GitHub에서 저를 찾을 수 있어요.</span><span lang="en">You can find me on GitHub.</span></p></div><a class="lo-btn" href="https://github.com/ranilab-dev">github.com/ranilab-dev <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="lo-board">
+  <div class="lo-t lo-t-name reveal" style="--i:0"><p class="lo-word" aria-hidden="true">Rani</p><img class="lo-peek" src="../profile/rani.png" alt="" width="480" height="467"></div>
+  <a class="lo-t lo-t-apps reveal" style="--i:2" href="#apps"><span class="lo-icons"><img src="../profile/ringkat.png" alt="" width="44" height="44"><img src="../profile/peekat.png" alt="" width="44" height="44"><img src="../profile/synkat.png" alt="" width="44" height="44"></span><span class="lo-lead"><span lang="ko">만들고 있는 앱 보기</span><span lang="en">See the apps</span></span></a>
+  <nav class="lo-t lo-t-nav reveal" style="--i:3" aria-label="페이지 메뉴 / Page menu"><ul class="lo-list"><li><a href="#about"><span lang="ko">소개</span><span lang="en">About</span></a></li><li><a href="#apps"><span lang="ko">앱</span><span lang="en">Apps</span></a></li><li><a href="#work"><span lang="ko">작업</span><span lang="en">Work</span></a></li><li><a href="#contact"><span lang="ko">연락</span><span lang="en">Contact</span></a></li></ul></nav>
+  <p class="lo-t lo-t-legal reveal" style="--i:4">© 2026 Rani<br>@ranilab-dev</p>
+</footer>
+
+<script>
+  /* 한·영 전환 단추: 고른 언어를 기억해요 (localStorage). 처음 정하는 건 머리말 스크립트가 해요 */
+  (function () {
+    var d = document.documentElement, btns = document.querySelectorAll("[data-set-lang]"), m = document.querySelector('meta[name="description"]');
+    var koDesc = m ? m.getAttribute("content") : "";
+    function show(l) {
+      d.lang = l; d.dataset.lang = l;
+      btns.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.setLang === l ? "true" : "false"); });
+      if (m) m.setAttribute("content", l === "en" ? m.getAttribute("data-en") : koDesc);
+    }
+    btns.forEach(function (b) { b.addEventListener("click", function () {
+      show(b.dataset.setLang);
+      try { localStorage.setItem("profile-lang", b.dataset.setLang); } catch (e) {}
+    }); });
+    show(d.dataset.lang === "en" ? "en" : "ko");
+  })();
+</script>
+
+
+<script>
+  /* 아래 구역 등장: 화면에 들어오면 한 번만. JS가 꺼져 있으면 처음부터 다 보여요 */
+  (function () {
+    var els = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) { els.forEach(function (e) { e.classList.add("in"); }); return; }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: 0.15 });
+    els.forEach(function (e) { io.observe(e); });
+  })();
+</script>
+</body>
+</html>
