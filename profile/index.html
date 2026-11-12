@@ -296,9 +296,6 @@
   .lo-tile::before { content: ""; position: absolute; right: -70px; top: -70px; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, var(--blob, rgba(255,255,255,.6)), transparent 70%); pointer-events: none; }
   .lo-tile > * { position: relative; }
   .lo-tile > .chip { align-self: flex-start; }
-  .lo-k-team { --tint: var(--tint-team); --blob: rgba(125,224,194,.6); } .lo-k-lav { --tint: var(--tint-lav); --blob: rgba(181,168,255,.55); }
-  .lo-k-idea { --tint: var(--tint-idea); --blob: rgba(255,216,138,.6); } .lo-k-coral { --tint: var(--tint-coral); --blob: rgba(255,168,143,.55); }
-  .lo-k-prep { --tint: var(--tint-prep); --blob: rgba(140,199,255,.55); }
   .lo-s7 { grid-column: span 7; min-height: 320px; } .lo-s5 { grid-column: span 5; } .lo-s4 { grid-column: span 4; } .lo-s8 { grid-column: span 8; }
   .lo-s7 .lo-title { font-size: clamp(1.75rem, 4vw, 2.5rem); letter-spacing: -0.03em; }
   .lo-tile .lo-desc { max-width: 34em; }
@@ -306,12 +303,30 @@
   .lo-tile .lo-tags { display: flex; flex-wrap: wrap; gap: 6px; }
   @media (hover: hover) { a.lo-tile:hover { transform: translateY(-4px); transition-duration: var(--duration-fast); } }
 
-  /* 작업 구역: 타일 모자이크. 타일 색은 앱 카드 색(코랄·하늘·라벤더)과 헷갈리지 않게 프로필의 연두~민트 계열 안에서 상태 칩 의미(팀 프로젝트·구상 중·준비 중)로만 구분 */
-  :root { --mix-team: linear-gradient(135deg, #E4F7E8, #D4F1E2); --mix-idea: linear-gradient(135deg, #EEF8D8, #F6F2C6); --mix-prep: linear-gradient(135deg, #DAF5EC, #CBEEE3); }
-  @media (prefers-color-scheme: dark) { :root { --mix-team: linear-gradient(135deg, #17372B, #133831); --mix-idea: linear-gradient(135deg, #2B3519, #35311B); --mix-prep: linear-gradient(135deg, #143A2D, #103329); } }
-  .lo-k-team { --tint: var(--mix-team); --blob: rgba(125, 224, 160, .5); }
-  .lo-k-idea { --tint: var(--mix-idea); --blob: rgba(215, 230, 110, .5); }
-  .lo-k-prep { --tint: var(--mix-prep); --blob: rgba(110, 214, 180, .5); }
+  /* 작업 타일 색 규칙: 같은 의미에는 같은 계열의 색 — 팀 프로젝트=초록, 구상 중=노랑·앰버, 준비 중=파랑·보라 */
+  :root {
+    --r-team: linear-gradient(135deg, #E2F8EC, #D2F0E8); --r-team2: linear-gradient(135deg, #E6F8DF, #D4F0DA);
+    --r-idea: linear-gradient(135deg, #F0F9D9, #F9F1CA); --r-idea2: linear-gradient(135deg, #FFF0D2, #FFE2BC);
+    --r-prep: linear-gradient(135deg, #D9EAFB, #E2DFFB);
+    --dot-team: #5FD3A8; --dot-idea: #F2C14E; --dot-prep: #8FA3F7;
+  }
+  @media (prefers-color-scheme: dark) { :root {
+    --r-team: linear-gradient(135deg, #17372B, #133831); --r-team2: linear-gradient(135deg, #1B3A24, #163322);
+    --r-idea: linear-gradient(135deg, #2B3519, #35311B); --r-idea2: linear-gradient(135deg, #41311A, #40301B);
+    --r-prep: linear-gradient(135deg, #16284A, #241F4E);
+  } }
+  .lo-k-team { --tint: var(--r-team); --blob: rgba(125, 224, 194, .6); }
+  .lo-k-team.lo-k-alt { --tint: var(--r-team2); --blob: rgba(150, 226, 150, .6); }
+  .lo-k-idea { --tint: var(--r-idea); --blob: rgba(255, 216, 138, .6); }
+  .lo-k-idea.lo-k-alt { --tint: var(--r-idea2); --blob: rgba(255, 190, 110, .55); }
+  .lo-k-prep { --tint: var(--r-prep); --blob: rgba(150, 170, 255, .55); }
+  /* 앱 카드(테두리 없음, 아주 연한 색)와 구분: 작업 타일은 상태 색의 얇은 테두리 */
+  .lo-k-team { --bd: var(--dot-team); } .lo-k-idea { --bd: var(--dot-idea); } .lo-k-prep { --bd: var(--dot-prep); }
+  .lo-tile { border-color: color-mix(in srgb, var(--bd, transparent) 55%, transparent); }
+  .lo-legend { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 8px 0 18px; font-size: 0.8125rem; color: var(--muted); }
+  .lo-lg { display: inline-flex; align-items: center; gap: 7px; }
+  .lo-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--card-line); }
+  .lo-dot.team { background: var(--dot-team); } .lo-dot.idea { background: var(--dot-idea); } .lo-dot.prep { background: var(--dot-prep); }
   @media (max-width: 760px) { .lo-bento > * { grid-column: 1 / -1 !important; } .lo-tile { min-height: 0; padding: 24px; } }
 </style>
 </head>
@@ -397,12 +412,12 @@
       <h3 class="sub reveal" style="--i:1"><span lang="ko">참여한 프로젝트</span><span lang="en">Projects I've taken part in</span></h3>
       <div class="lo-bento">
         <a class="lo-tile lo-s7 lo-k-team reveal" style="--i:2" href="https://github.com/tionsoftlab/PhishingGuard"><span class="chip team"><span lang="ko">팀 프로젝트</span><span lang="en">Team project</span></span><h4 class="lo-title"><span lang="ko">피싱가드 PhishingGuard</span><span lang="en">PhishingGuard</span></h4><p class="lo-desc"><span lang="ko">URL·문자·이메일·QR코드·보이스피싱을 AI로 검사하고, 결과를 커뮤니티에서 나누는 보안 서비스예요.</span><span lang="en">A security service that uses AI to check URLs, text messages, emails, QR codes and voice phishing, and shares the results with a community.</span></p><span class="lo-foot-space"><span class="lo-tags"><span class="chip"><span lang="ko">AI 보안</span><span lang="en">AI security</span></span><span class="chip"><span lang="ko">웹 서비스</span><span lang="en">Web service</span></span></span><span class="lo-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span></a>
-        <div class="lo-tile lo-s5 lo-k-team reveal" style="--i:3"><span class="chip team"><span lang="ko">팀 프로젝트</span><span lang="en">Team project</span></span><h4 class="lo-title">tation</h4><p class="lo-desc"><span lang="ko">비공개 저장소라 자세한 내용은 생략할게요.</span><span lang="en">It's a private repository, so I'll skip the details.</span></p><span class="lo-foot-space"><span></span></span></div>
+        <div class="lo-tile lo-s5 lo-k-team lo-k-alt reveal" style="--i:3"><span class="chip team"><span lang="ko">팀 프로젝트</span><span lang="en">Team project</span></span><h4 class="lo-title">tation</h4><p class="lo-desc"><span lang="ko">비공개 저장소라 자세한 내용은 생략할게요.</span><span lang="en">It's a private repository, so I'll skip the details.</span></p><span class="lo-foot-space"><span></span></span></div>
       </div>
       <h3 class="sub reveal" style="--i:2"><span lang="ko">만들고 있는 것</span><span lang="en">Things I'm building</span></h3>
       <div class="lo-bento">
         <div class="lo-tile lo-s4 lo-k-idea reveal" style="--i:3"><span class="chip idea"><span lang="ko">구상 중</span><span lang="en">Idea stage</span></span><h4 class="lo-title"><span lang="ko">영상 저장 크롬 확장</span><span lang="en">Video-saving Chrome extension</span></h4><p class="lo-desc"><span lang="ko">보고 있는 영상을 바로 저장하는 크롬 확장 프로그램이에요.</span><span lang="en">A Chrome extension that saves the video you're watching right away.</span></p><span class="lo-foot-space"><span class="lo-tags"><span class="chip">Chrome</span></span></span></div>
-        <div class="lo-tile lo-s4 lo-k-idea reveal" style="--i:4"><span class="chip idea"><span lang="ko">구상 중</span><span lang="en">Idea stage</span></span><h4 class="lo-title"><span lang="ko">픽셀 에이전트 사무실</span><span lang="en">Pixel Agent Office</span></h4><p class="lo-desc"><span lang="ko">Claude Code가 일하는 모습을 픽셀 캐릭터들이 돌아다니는 사무실로 보여 주는 앱이에요.</span><span lang="en">An app that shows Claude Code at work as an office where pixel characters walk around.</span></p><span class="lo-foot-space"><span class="lo-tags"><span class="chip">Claude Code</span></span></span></div>
+        <div class="lo-tile lo-s4 lo-k-idea lo-k-alt reveal" style="--i:4"><span class="chip idea"><span lang="ko">구상 중</span><span lang="en">Idea stage</span></span><h4 class="lo-title"><span lang="ko">픽셀 에이전트 사무실</span><span lang="en">Pixel Agent Office</span></h4><p class="lo-desc"><span lang="ko">Claude Code가 일하는 모습을 픽셀 캐릭터들이 돌아다니는 사무실로 보여 주는 앱이에요.</span><span lang="en">An app that shows Claude Code at work as an office where pixel characters walk around.</span></p><span class="lo-foot-space"><span class="lo-tags"><span class="chip">Claude Code</span></span></span></div>
         <div class="lo-tile lo-s4 lo-k-prep reveal" style="--i:5"><span class="chip prep"><span lang="ko">준비 중</span><span lang="en">In preparation</span></span><h4 class="lo-title"><span lang="ko">마인크래프트 모드 서버</span><span lang="en">Minecraft Mod Server</span></h4><p class="lo-desc"><span lang="ko">친구들이랑 하는 모드 서버를 24시간 돌리는 프로젝트예요.</span><span lang="en">A project to run the modded server I play on with friends, 24 hours a day.</span></p><span class="lo-foot-space"><span class="lo-tags"><span class="chip"><span lang="ko">서버</span><span lang="en">Server</span></span></span></span></div>
       </div>
     </div>
