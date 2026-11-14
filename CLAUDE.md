@@ -46,7 +46,7 @@
 
 - 작업 칸(#work)의 `.lo-tile` 한 덩어리가 작업 하나야. "참여한 프로젝트"와 "만들고 있는 것" 두 묶음이고, 타일은 12칸 격자 `.lo-bento` 안에 들어 있어. 칸 폭은 `lo-s4`·`lo-s5`·`lo-s7`·`lo-s8` 중 하나(12칸 중 몇 칸), 색은 `lo-k-team`(초록, 팀 프로젝트)·`lo-k-idea`(노랑·앰버, 구상 중)·`lo-k-prep`(파랑·보라, 준비 중)로 정해. `lo-k-alt`를 더하면 같은 색 계열의 다른 농도가 돼.
 - 상태 칩 클래스: chip idea(구상 중), chip prep(준비 중), 팀 프로젝트는 chip team.
-- 링크가 있으면 a 태그, 없으면 div class="static".
+- 링크가 있으면 `<a class="lo-tile …">`(오른쪽 위로 가는 화살표 `.lo-go`가 붙어), 없으면 `<div class="lo-tile …">`(화살표 없음).
 - 글은 한국어·영어 쌍으로 써: `<span lang="ko">한국어</span><span lang="en">English</span>`를 둘 다 넣어. 한쪽만 쓰면 다른 언어에서 그 자리가 비어. 처음 언어는 주소의 `?lang=` → 저장한 선택(`localStorage`의 `profile-lang`) → 브라우저 언어(한국어가 아니면 영어) 순서고, JS가 꺼져 있으면 한국어만 나와.
 
 ## 앱 카드 (#apps)
