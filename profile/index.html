@@ -307,11 +307,12 @@
   .lo-list a:hover { color: var(--accent-ink); }
 
   /* 앱 카드 배경: 각 앱의 퍼스널컬러를 아주 연하게 (링캣 코랄 · 피캣 민트/하늘 · 싱캣 라벤더, 앱 사이트의 강조색 계열) */
-  .app-ringkat { --app: #FFA88F; } .app-peekat { --app: #7CCFE0; } .app-synkat { --app: #B5A8FF; }
+  .app-ringkat { --app: #FFA88F; } .app-peekat { --app: #7CCFE0; } .app-synkat { --app: #B5A8FF; } .app-deckat { --app: #F2D27A; } .app-downkat { --app: #B7E07A; }
   .app { --tint: 8%; background-color: color-mix(in srgb, var(--app) var(--tint), var(--bg-alt)); transition: transform var(--duration-medium) var(--ease-smooth-out), background-color var(--duration-medium) var(--ease-smooth-out); }
   .app p { color: #66666B; }   /* 연한 색 위에서도 글자 대비 4.5 이상 */
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .app { --tint: 4%; } :root:not([data-theme="light"]) .app p { color: var(--muted); } }
   :root[data-theme="dark"] .app { --tint: 4%; } :root[data-theme="dark"] .app p { color: var(--muted); }
+  @media (hover: hover) { div.app:hover { transform: none; } }   /* 사이트가 아직 없는 앱 카드(링크 없음)는 눌러지는 것처럼 올라가지 않아요 */
   @media (hover: hover) { .app:hover { --tint: 13%; } }
   @media (hover: hover) and (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .app:hover { --tint: 7%; } }
   @media (hover: hover) { :root[data-theme="dark"] .app:hover { --tint: 7%; } }
@@ -428,7 +429,7 @@
   <section class="block" id="apps">
     <div class="apps-wrap">
       <h2><span lang="ko">만들고 있는 앱</span><span lang="en">Apps I'm building</span></h2>
-      <p class="muted"><span lang="ko">카드를 누르면 앱 사이트로 가요.</span><span lang="en">Select a card to go to the app's site.</span></p>
+      <p class="muted"><span lang="ko">카드를 누르면 앱 사이트로 가요. 덱캣과 다운캣은 사이트를 준비 중이에요.</span><span lang="en">Select a card to go to the app's site. Deckat and Downkat don't have sites yet.</span></p>
       <!-- 앱 카드: <a class="app"> 한 덩어리가 앱 하나. 아이콘은 이 폴더의 256px PNG (<img class="ic">) -->
       <div class="apps">
         <a class="app app-ringkat" href="../ringkat/">
@@ -452,6 +453,18 @@
           <p><span lang="ko">같은 Wi-Fi의 맥과 윈도우 사이에서 클립보드를 1초 안에 주고받아요.</span><span lang="en">Pass your clipboard between a Mac and a Windows PC on the same Wi-Fi, within a second.</span></p>
           <span class="meta"><span class="chip dev"><span lang="ko">개발 중</span><span lang="en">In development</span></span><span class="chip">macOS</span><span class="chip">Windows</span></span>
         </a>
+        <div class="app app-deckat">
+          <img class="ic" src="deckat.png" alt="" width="64" height="64" loading="lazy" decoding="async">
+          <h3><span lang="ko">Deckat 덱캣</span><span lang="en">Deckat</span></h3>
+          <p><span lang="ko">남는 iPad를 스트림 덱처럼 써요. iPad 버튼을 누르면 PC에서 단축키·앱 열기·웹 열기가 바로 실행돼요.</span><span lang="en">Use a spare iPad like a stream deck. Tap a button on the iPad and your PC runs the shortcut, opens the app or opens the web page right away.</span></p>
+          <span class="meta"><span class="chip dev"><span lang="ko">개발 중</span><span lang="en">In development</span></span><span class="chip">macOS</span><span class="chip">Windows</span><span class="chip">iPad</span></span>
+        </div>
+        <div class="app app-downkat">
+          <img class="ic" src="downcat.png" alt="" width="64" height="64" loading="lazy" decoding="async">
+          <h3><span lang="ko">Downkat 다운캣</span><span lang="en">Downkat</span></h3>
+          <p><span lang="ko">받는 파일을 한곳에서 모아 보고 관리하는 다운로드 관리자예요.</span><span lang="en">A download manager that keeps everything you download in one place.</span></p>
+          <span class="meta"><span class="chip dev"><span lang="ko">개발 중</span><span lang="en">In development</span></span><span class="chip">macOS</span><span class="chip">Windows</span></span>
+        </div>
       </div>
     </div>
   </section>
@@ -482,7 +495,7 @@
 
 <footer class="lo-board">
   <div class="lo-t lo-t-name reveal" style="--i:0"><p class="lo-word" aria-hidden="true">Rani</p><img class="lo-peek" src="rani.png" alt="" width="480" height="467"></div>
-  <a class="lo-t lo-t-apps reveal" style="--i:2" href="#apps"><span class="lo-icons"><img src="ringkat.png" alt="" width="44" height="44"><img src="peekat.png" alt="" width="44" height="44"><img src="synkat.png" alt="" width="44" height="44"></span><span class="lo-lead"><span lang="ko">만들고 있는 앱 보기</span><span lang="en">See the apps</span></span></a>
+  <a class="lo-t lo-t-apps reveal" style="--i:2" href="#apps"><span class="lo-icons"><img src="ringkat.png" alt="" width="44" height="44"><img src="peekat.png" alt="" width="44" height="44"><img src="synkat.png" alt="" width="44" height="44"><img src="deckat.png" alt="" width="44" height="44"><img src="downcat.png" alt="" width="44" height="44"></span><span class="lo-lead"><span lang="ko">만들고 있는 앱 보기</span><span lang="en">See the apps</span></span></a>
   <nav class="lo-t lo-t-nav reveal" style="--i:3" aria-label="페이지 메뉴 / Page menu"><ul class="lo-list"><li><a href="#about"><span lang="ko">소개</span><span lang="en">About</span></a></li><li><a href="#apps"><span lang="ko">앱</span><span lang="en">Apps</span></a></li><li><a href="#work"><span lang="ko">작업</span><span lang="en">Work</span></a></li><li><a href="#contact"><span lang="ko">연락</span><span lang="en">Contact</span></a></li></ul></nav>
   <p class="lo-t lo-t-legal reveal" style="--i:4">© 2026 Rani<br>@ranilab-dev</p>
 </footer>
