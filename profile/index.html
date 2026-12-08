@@ -280,8 +280,8 @@
   .lo-go svg { width: 16px; height: 16px; }
   .lo-title { margin: 0; font-size: 1.3125rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.25; }
   .lo-desc { margin: 0; color: var(--lo-desc); font-size: 0.9375rem; line-height: 1.6; }
-  .lo-icons { display: flex; gap: 10px; }
-  .lo-icons img { width: 44px; height: 44px; border-radius: 12px; display: block; }
+  .lo-icons { display: flex; gap: 10px; min-width: 0; }
+  .lo-icons img { flex: 0 1 44px; min-width: 0; width: 44px; height: auto; aspect-ratio: 1; border-radius: 12px; display: block; }
   .lo-btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 24px; border-radius: 980px; background: var(--bg); color: var(--ink); font-weight: 600; text-decoration: none; transition: transform var(--duration-medium) var(--ease-smooth-out); }
   .lo-btn svg { width: 16px; height: 16px; }
   @media (hover: hover) { .lo-btn:hover { transform: translateY(-2px); transition-duration: var(--duration-fast); } a:hover > .lo-go { transform: translate(2px, -2px); transition-duration: var(--duration-fast); } }
